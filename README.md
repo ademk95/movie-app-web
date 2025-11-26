@@ -16,3 +16,13 @@ Angular 20 ile yapılmış modern ve responsive bir film uygulaması. Popüler f
 - Favori film listesi  
 - Fragman oynatma  
 - Dark / light tema  
+
+> **Not:** TMDb API token ve API adresi `environments/environment.ts` dosyasında tanımlanmalıdır:
+
+```ts
+export const environment = {
+    production: false,
+    api: 'API',
+    tmdbToken: 'TOKEN'
+}
+```
