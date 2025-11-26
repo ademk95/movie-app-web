@@ -1,0 +1,28 @@
+ .detail-wrapper {
+     display: flex;
+     justify-content: center;
+     padding: 2rem;
+ }
+
+ .detail-card {
+     display: flex;
+     background: #fff;
+     border-radius: 1rem;
+     overflow: hidden;
+     max-width: 900px;
+     width: 100%;
+     color: black;
+ }
+
+ .detail-card img {
+     width: 350px;
+     height: 525px;
+     object-fit: cover;
+ }
+
+ .detail-body {
+     padding: 2rem;
+     display: flex;
+     flex-direction: column;
+     gap: 1rem;
+ }

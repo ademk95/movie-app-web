@@ -1,0 +1,31 @@
+<h1>Popular Movies</h1>
+
+<div class="media-row">
+    @for (movie of tmdb.movies(); track movie.id) {
+    <div class="media-col" (click)="goDetail(movie.id)">
+        <div class="media-card">
+            <img [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path" [alt]="movie.title" />
+            <div class="media-card-body">
+                <h5 class="media-card-title">{{ movie.title }}</h5>
+                <p class="media-card-text">Release: {{ movie.release_date }}</p>
+                <p class="media-card-text">Rating: {{ movie.vote_average }} / 10</p>
+                <p class="media-card-text">Votes: {{ movie.vote_count }}</p>
+            </div>
+        </div>
+    </div>
+    }
+</div>
+
+<nav class="mt-4">
+    <ul class="pagination">
+        <li class="page-item" [class.disabled]="tmdb.currentPage() === 1">
+            <button class="page-link" (click)="prevPage()">Previous</button>
+        </li>
+        <li class="page-item disabled">
+            <span class="page-link">{{ tmdb.currentPage() }} / {{ tmdb.totalPages() }}</span>
+        </li>
+        <li class="page-item" [class.disabled]="tmdb.currentPage() === tmdb.totalPages()">
+            <button class="page-link" (click)="nextPage()">Next</button>
+        </li>
+    </ul>
+</nav>
